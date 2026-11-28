@@ -103,7 +103,7 @@ local RequiredSets = T{
     'Precast','SIRD','SIRD_NIN','Haste','ConserveMP',
     'TP_LowAcc','TP_Aftermath','TP_Mjollnir_Haste','TP_HighAcc','TP_DRG','Jump','HighJump','TP_THF',
     'Weapon_Loadout_1','Weapon_Loadout_2','Weapon_Loadout_3',
-    'WS','WS_HighAcc',
+    'WS','WS_HighAcc','WS_Howling_Fist','WS_Dragon_Kick','WS_Asuran_Fists',
     'Idle_Pet','Pet_Dt','Pet_Only_Tp_LowAcc','Pet_Only_Tp_Hybrid','Pet_Only_Tp_HighAcc','TP_Hybrid',
     'Tank','Melee','Ranged','Mage','Heals','Pet_WS','Pet_RNGWS','Pet_Magic','Pet_Magic_Cure','Pet_Magic_Black','Pet_Casting','Pet_Casting_Cure','Pet_Casting_Black',
     'Activate','Repair','Maintenance','WeaponBash',
@@ -478,6 +478,17 @@ end
 function gcpup.DoWS(sets)
     -- Rag's WS handling: WS, plus WS_HighAcc when /tp is HighAcc
     gcmelee.DoWS()
+
+    -- Then the set for this weaponskill, if your PUP.lua has one: WS_ plus its name with spaces as underscores (Howling Fist -> WS_Howling_Fist)
+    local action = gData.GetAction()
+    if (action ~= nil and action.Name ~= nil) then
+        local wsSet = sets['WS_' .. string.gsub(action.Name, ' ', '_')]
+        if (wsSet ~= nil) then
+            gFunc.EquipSet(wsSet)
+            -- Rag's /dps Fenrir's Earring stays on top, as it does over WS and WS_HighAcc
+            gcmelee.DoFenrirsEarring()
+        end
+    end
 end
 
 local function KeepWeapons()

@@ -50,7 +50,8 @@ They are aliases for /lac fwd <command>.
           HighAcc adds TP_HighAcc
     - While only the automaton is engaged:
           Pet_Only_Tp_LowAcc / Pet_Only_Tp_Hybrid / Pet_Only_Tp_HighAcc
-    - Weaponskills: WS always, plus WS_HighAcc in HighAcc.
+    - Weaponskills: WS always, plus WS_HighAcc in HighAcc, then that
+      weaponskill's own set.
     /tpset does the same thing.
 
 /petdt
@@ -107,6 +108,12 @@ Resting on an MP subjob
 
 Subjob TP pieces
     While engaged: TP_DRG on /DRG, TP_THF on /THF.
+
+Weaponskill sets
+    WS goes on, then WS_HighAcc when /tp is HighAcc, then that
+    weaponskill's own set: WS_Howling_Fist, WS_Dragon_Kick or
+    WS_Asuran_Fists. Any weaponskill works the same way with a set named
+    WS_ plus its name, spaces as underscores.
 
 /DRG Jumps
     Jump -> Jump, High Jump -> Jump with HighJump

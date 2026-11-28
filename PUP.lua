@@ -171,6 +171,10 @@ local sets = {
     --[[ Your weaponskills ]]
     WS = {}, -- Every weaponskill
     WS_HighAcc = {}, -- Layered on WS when /tp is HighAcc
+    -- Layered on WS / WS_HighAcc for that weaponskill only. List just the slots that differ from WS.
+    WS_Howling_Fist = {}, -- STR 40% / VIT 20%
+    WS_Dragon_Kick = {}, -- STR 50% / VIT 50%
+    WS_Asuran_Fists = {}, -- Accuracy over Attack
 
     --[[ Job abilities ]]
     Activate = {}, -- Also used for Deus Ex Automata
