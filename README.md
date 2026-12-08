@@ -37,8 +37,8 @@ Ashita/config/addons/luashitacast/
 
 ## Automatic PUP behavior
 
-- **Maneuvers:** using a maneuver puts on that element's set before the maneuver is sent and holds it 0.5 seconds after it finishes: `Fire_Maneuver`, `Ice_Maneuver`, `Wind_Maneuver`, `Earth_Maneuver`, `Thunder_Maneuver`, `Water_Maneuver`, `Light_Maneuver`, `Dark_Maneuver`.
-- **Other job abilities:** Activate / Deus Ex Automata → `Activate`, Repair → `Repair`, Maintenance → `Maintenance` (Automat. Oil +2), Overdrive → `Overdrive` (also kept on while the buff is up), Ventriloquy → `Ventriloquy`, Role Reversal → `Role_Reversal`.
+- **Maneuvers:** using a maneuver puts on that element's set before the maneuver is sent and holds it 0.5 seconds after it finishes: `JA_Fire_Maneuver`, `JA_Ice_Maneuver`, `JA_Wind_Maneuver`, `JA_Earth_Maneuver`, `JA_Thunder_Maneuver`, `JA_Water_Maneuver`, `JA_Light_Maneuver`, `JA_Dark_Maneuver`.
+- **Other job abilities:** Activate / Deus Ex Automata → `JA_Activate`, Repair → `JA_Repair`, Maintenance → `JA_Maintenance` (Automat. Oil +2), Overdrive → `JA_Overdrive` (also kept on while the buff is up), Ventriloquy → `JA_Ventriloquy`, Role Reversal → `JA_Role_Reversal`.
 - **Full MP on a mage subjob (RDM / WHM / BLM / BLU):** `IdleMaxMP` goes on while idle in a Normal or Alternate idle set with your MP at or above your max (from `/setmp` or the `*SJMaxMP` settings in `PUP.lua`), and while resting once MP reaches 95%. Same rule as Rag's mage profiles.
 - **Resting on an MP subjob:** on DRK, WHM, RDM, BLM or BLU, `Resting_MPSub` (your Dark Staff) goes on over Rag's Resting set after the same 16 second wait.
 - **/DRK extras (Rag v320):** Weapon Bash → `WeaponBash`; Stun with `/mode` Accuracy → `StunACC`.

@@ -81,17 +81,19 @@ Maneuvers
     Using a maneuver puts on the set for that element, before the
     maneuver is sent, and holds it for maneuver_lock_seconds (0.5) after
     it finishes:
-        Fire_Maneuver    Ice_Maneuver      Wind_Maneuver    Earth_Maneuver
-        Thunder_Maneuver Water_Maneuver    Light_Maneuver   Dark_Maneuver
+        JA_Fire_Maneuver     JA_Ice_Maneuver
+        JA_Wind_Maneuver     JA_Earth_Maneuver
+        JA_Thunder_Maneuver  JA_Water_Maneuver
+        JA_Light_Maneuver    JA_Dark_Maneuver
 
 Other job abilities
-    Activate / Deus Ex Automata -> Activate
-    Repair                      -> Repair
-    Maintenance                 -> Maintenance (Automat. Oil +2)
-    Overdrive                   -> Overdrive (also kept on for the whole
-                                   time the Overdrive buff is up)
-    Ventriloquy                 -> Ventriloquy
-    Role Reversal               -> Role_Reversal
+    Activate / Deus Ex Automata -> JA_Activate
+    Repair                      -> JA_Repair
+    Maintenance                 -> JA_Maintenance (Automat. Oil +2)
+    Overdrive                   -> JA_Overdrive (also kept on for the
+                                   whole time the Overdrive buff is up)
+    Ventriloquy                 -> JA_Ventriloquy
+    Role Reversal               -> JA_Role_Reversal
 
 Full MP on a mage subjob (RDM / WHM / BLM / BLU)
     IdleMaxMP goes on while idle in a Normal or Alternate idle set with

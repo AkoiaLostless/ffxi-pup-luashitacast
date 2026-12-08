@@ -106,9 +106,9 @@ local RequiredSets = T{
     'WS','WS_HighAcc','WS_Howling_Fist','WS_Dragon_Kick','WS_Asuran_Fists',
     'Pet_Idle','Pet_Dt','Pet_Only_Tp_LowAcc','Pet_Only_Tp_Hybrid','Pet_Only_Tp_HighAcc','TP_Hybrid',
     'Pet_Tank','Pet_Melee','Pet_Ranged','Pet_Mage','Pet_Heals','Pet_WS','Pet_RNGWS','Pet_Magic','Pet_Magic_Cure','Pet_Magic_Black','Pet_Casting','Pet_Casting_Cure','Pet_Casting_Black',
-    'Activate','Repair','Maintenance','WeaponBash',
-    'Fire_Maneuver','Ice_Maneuver','Wind_Maneuver','Earth_Maneuver','Thunder_Maneuver','Water_Maneuver','Light_Maneuver','Dark_Maneuver',
-    'Overdrive','Ventriloquy','Role_Reversal',
+    'JA_Activate','JA_Repair','JA_Maintenance','WeaponBash',
+    'JA_Fire_Maneuver','JA_Ice_Maneuver','JA_Wind_Maneuver','JA_Earth_Maneuver','JA_Thunder_Maneuver','JA_Water_Maneuver','JA_Light_Maneuver','JA_Dark_Maneuver',
+    'JA_Overdrive','JA_Ventriloquy','JA_Role_Reversal',
     'Cure','Cure5','Cursna','Enhancing','Phalanx','PhalanxExtra','Stoneskin','StoneskinExtra','Spikes',
     'Enfeebling','EnfeeblingMND','EnfeeblingINT','EnfeeblingACC',
     'Nuke','NukeHNM','NukeDOT','NukeExtra','NukeACC','MB','MBHNM',
@@ -394,7 +394,7 @@ function gcpup.DoDefaultAfterOverride(sets)
     end
 
     if (gData.GetBuffCount('Overdrive') > 0) then
-        gFunc.EquipSet(sets.Overdrive)
+        gFunc.EquipSet(sets.JA_Overdrive)
     end
 
     gFunc.EquipSet(gcinclude.BuildLockableSet(gData.GetEquipment()))
@@ -430,31 +430,31 @@ function gcpup.DoAbility(sets)
     local action = gData.GetAction()
 
     if (action.Name == 'Activate' or action.Name == 'Deus Ex Automata') then
-        gFunc.EquipSet(sets.Activate)
+        gFunc.EquipSet(sets.JA_Activate)
     elseif (string.match(action.Name, 'Repair')) then
-        gFunc.EquipSet(sets.Repair)
+        gFunc.EquipSet(sets.JA_Repair)
     elseif (string.match(action.Name, 'Maintenance')) then
-        -- An empty Maintenance set falls back to Repair, so older PUP.lua files still get their oil
-        if (next(sets.Maintenance) ~= nil) then
-            gFunc.EquipSet(sets.Maintenance)
+        -- An empty JA_Maintenance set falls back to JA_Repair, so it still gets your oil
+        if (next(sets.JA_Maintenance) ~= nil) then
+            gFunc.EquipSet(sets.JA_Maintenance)
         else
-            gFunc.EquipSet(sets.Repair)
+            gFunc.EquipSet(sets.JA_Repair)
         end
     elseif (string.contains(action.Name, 'Maneuver')) then
-        -- 'Fire Maneuver' -> sets.Fire_Maneuver, and so on for all 8 elements. It goes on before the maneuver is sent,
+        -- 'Fire Maneuver' -> sets.JA_Fire_Maneuver, and so on for all 8 elements. It goes on before the maneuver is sent,
         -- and DoDefault keeps it on for maneuver_lock_seconds after the maneuver finishes.
-        local maneuverSet = sets[(string.gsub(action.Name, ' ', '_'))]
+        local maneuverSet = sets['JA_' .. string.gsub(action.Name, ' ', '_')]
         if (maneuverSet ~= nil and next(maneuverSet) ~= nil) then
             gFunc.EquipSet(maneuverSet)
             pendingManeuverSet = maneuverSet
             pendingManeuverExpires = os.clock() + 10
         end
     elseif (action.Name == 'Overdrive') then
-        gFunc.EquipSet(sets.Overdrive)
+        gFunc.EquipSet(sets.JA_Overdrive)
     elseif (action.Name == 'Ventriloquy') then
-        gFunc.EquipSet(sets.Ventriloquy)
+        gFunc.EquipSet(sets.JA_Ventriloquy)
     elseif (action.Name == 'Role Reversal') then
-        gFunc.EquipSet(sets.Role_Reversal)
+        gFunc.EquipSet(sets.JA_Role_Reversal)
     elseif (action.Name == 'Jump') then
         gFunc.EquipSet(sets.Jump)
     elseif (action.Name == 'High Jump') then

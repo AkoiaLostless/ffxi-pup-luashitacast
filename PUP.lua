@@ -177,26 +177,26 @@ local sets = {
     WS_Asuran_Fists = {}, -- Accuracy over Attack, Flame / Shadow / Soil
 
     --[[ Job abilities ]]
-    Activate = {}, -- Also used for Deus Ex Automata
-    Repair = {
+    JA_Activate = {}, -- Also used for Deus Ex Automata
+    JA_Repair = {
         -- Ammo = 'Automat. Oil +3', -- Repair needs oil in the ammo slot
     },
-    Maintenance = {
+    JA_Maintenance = {
         Ammo = 'Automat. Oil +2', -- Maintenance uses the oil in the ammo slot for its effect
     },
     -- Worn only while you use the maneuver, not for the length of the buff
-    Fire_Maneuver = {}, -- STR
-    Ice_Maneuver = {}, -- INT
-    Wind_Maneuver = {}, -- AGI
-    Earth_Maneuver = {}, -- VIT
-    Thunder_Maneuver = {}, -- DEX
-    Water_Maneuver = {}, -- MND
-    Light_Maneuver = {}, -- CHR
-    Dark_Maneuver = {}, -- Scales with MP
-    Overdrive = { -- This set is forced on for the ability AND stays on for the whole duration of Overdrive, dont change the body out because of that
+    JA_Fire_Maneuver = {}, -- STR
+    JA_Ice_Maneuver = {}, -- INT
+    JA_Wind_Maneuver = {}, -- AGI
+    JA_Earth_Maneuver = {}, -- VIT
+    JA_Thunder_Maneuver = {}, -- DEX
+    JA_Water_Maneuver = {}, -- MND
+    JA_Light_Maneuver = {}, -- CHR
+    JA_Dark_Maneuver = {}, -- Scales with MP
+    JA_Overdrive = { -- This set is forced on for the ability AND stays on for the whole duration of Overdrive, dont change the body out because of that
     },
-    Ventriloquy = {},
-    Role_Reversal = {},
+    JA_Ventriloquy = {},
+    JA_Role_Reversal = {},
     WeaponBash = {}, -- Weapon Bash on /DRK
 
     --[[ Your own spellcasting (subjob) ]]
@@ -243,7 +243,7 @@ Everything below can be ignored.
 gcpup = gFunc.LoadFile('common\\gcinclude-pup.lua')
 
 sets.warlocks_mantle = warlocks_mantle
--- How long the Fire_Maneuver ... Dark_Maneuver set stays on after the maneuver finishes, in seconds
+-- How long the JA_Fire_Maneuver ... JA_Dark_Maneuver set stays on after the maneuver finishes, in seconds
 settings.maneuver_lock_seconds = 0.5
 gcpup.SetSettings(settings)
 profile.Sets = gcpup.AppendSets(sets)
