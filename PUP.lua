@@ -114,8 +114,8 @@ local sets = {
     TP_DRG = {
         -- Ear1 = 'Wyvern Earring',
     },
-    Jump = {}, -- /DRG: worn when you use Jump
-    HighJump = {}, -- /DRG: layered on Jump when you use High Jump
+    DRG_Jump = {}, -- /DRG: worn when you use Jump
+    DRG_HighJump = {}, -- /DRG: layered on DRG_Jump when you use High Jump
     TP_THF = {
         -- Ear2 = 'Pilferer\'s Earring',
     },

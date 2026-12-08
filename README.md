@@ -44,7 +44,7 @@ Ashita/config/addons/luashitacast/
 - **/DRK extras (Rag v320):** Weapon Bash → `WeaponBash`; Stun with `/mode` Accuracy → `StunACC`.
 - **Subjob TP pieces:** while engaged, `TP_DRG` on /DRG and `TP_THF` on /THF.
 - **Weaponskill sets:** `WS` goes on, then `WS_HighAcc` when `/tp` is HighAcc, then that weaponskill's own set: `WS_Howling_Fist`, `WS_Dragon_Kick` or `WS_Asuran_Fists`. Any weaponskill works the same way with a set named `WS_` plus its name, spaces as underscores.
-- **/DRG Jumps:** Jump → `Jump`, High Jump → `Jump` with `HighJump` layered on top.
+- **/DRG Jumps:** Jump → `DRG_Jump`, High Jump → `DRG_Jump` with `DRG_HighJump` layered on top.
 - **Weapons in your sets beat the weapon loadout:** a Main, Sub or Range you list in a gear set (Idle, TP, `Pet_Only_Tp_*`, `/pupmode` sets and so on) stays on instead of being replaced by your `/wl` weapon loadout. Slots a set leaves out or sets to `''` keep the loadout's weapon.
 - **Automaton casting:** `Pet_Casting` goes on while the automaton is casting a spell, plus `Pet_Casting_Cure` for healing spells or `Pet_Casting_Black` for everything else. Disabled by Horizon Mode, so it only works on servers without it.
 - **Automaton out:** `Pet_Idle` is layered over Idle while the automaton is out and you are idle.

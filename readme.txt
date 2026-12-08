@@ -118,7 +118,7 @@ Weaponskill sets
     WS_ plus its name, spaces as underscores.
 
 /DRG Jumps
-    Jump -> Jump, High Jump -> Jump with HighJump
+    Jump -> DRG_Jump, High Jump -> DRG_Jump with DRG_HighJump
     layered on top.
 
 Weapons in your sets beat the weapon loadout
