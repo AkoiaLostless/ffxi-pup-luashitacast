@@ -31,9 +31,9 @@ They are aliases for /lac fwd <command>.
 
 /pupmode
     Cycles the automaton mode: Tank -> Melee -> Ranged -> Mage -> Heals.
-    While the automaton is out, the set with the same name
-    (Tank, Melee, Ranged, Mage, Heals) is worn on top of your other gear,
-    over Idle_Pet when you are idle, so pet HP/MP+ pieces are already on
+    While the automaton is out, the matching set (Pet_Tank, Pet_Melee,
+    Pet_Ranged, Pet_Mage, Pet_Heals) is worn on top of your other gear,
+    over Pet_Idle when you are idle, so pet HP/MP+ pieces are already on
     before it engages.
     Pet magic legs also follow it:
         Heals -> Pet_Magic + Pet_Magic_Cure
@@ -131,7 +131,7 @@ Automaton casting
     else. Disabled by Horizon Mode, so it only works on servers without it.
 
 Automaton out
-    Idle_Pet is layered over Idle while the automaton is out and idle.
+    Pet_Idle is layered over Idle while the automaton is out and idle.
 
 
 ---------------------------------------------
@@ -228,7 +228,7 @@ action:
   spell, which is why pet magic legs follow /pupmode (Heals / Mage)
   and why the Pet_Casting sets never go on.
 - Automaton engaging, disengaging or being deployed: Pet_Only_Tp_*,
-  the /pupmode sets and Idle_Pet do not switch by themselves.
+  the /pupmode sets and Pet_Idle do not switch by themselves.
 - Movement, town and buff changes (Movement, Town, Aftermath /
   Mjollnir Haste TP sets) only change on your next action.
 

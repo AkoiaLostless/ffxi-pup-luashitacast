@@ -127,20 +127,20 @@ local sets = {
     --[[ Automaton sets, in the order they go on (later ones layer on top) ]]
 
     -- Automaton out, you and it both idle
-    Idle_Pet = {}, -- Layered over Idle
+    Pet_Idle = {}, -- Layered over Idle
 
     -- Automaton engaged, you not engaged (/tp picks one). When you are engaged too, your TP_ sets above are used instead.
     Pet_Only_Tp_LowAcc = {},
     Pet_Only_Tp_Hybrid = {},
     Pet_Only_Tp_HighAcc = {},
 
-    -- /pupmode sets: worn the whole time the automaton is out (idle or engaged), layered over Idle_Pet / Pet_Only_Tp_ / your TP sets.
+    -- /pupmode sets: worn the whole time the automaton is out (idle or engaged), layered over Pet_Idle / Pet_Only_Tp_ / your TP sets.
     -- Put pet HP/MP+ pieces here so its max HP/MP is already up before it engages. Can be empty but do not delete.
-    Tank = {},
-    Melee = {},
-    Ranged = {},
-    Mage = {},
-    Heals = {},
+    Pet_Tank = {},
+    Pet_Melee = {},
+    Pet_Ranged = {},
+    Pet_Mage = {},
+    Pet_Heals = {},
 
     -- Automaton weaponskills: while it is engaged and above pet_ws_tp_threshold TP, or doing the weaponskill. Toggle with /petws.
     Pet_WS = {}, -- Melee weaponskills (/pupmode Melee or Tank)

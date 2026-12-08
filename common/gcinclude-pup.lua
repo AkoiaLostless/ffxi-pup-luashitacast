@@ -104,8 +104,8 @@ local RequiredSets = T{
     'TP_LowAcc','TP_Aftermath','TP_Mjollnir_Haste','TP_HighAcc','TP_DRG','Jump','HighJump','TP_THF',
     'Weapon_Loadout_1','Weapon_Loadout_2','Weapon_Loadout_3',
     'WS','WS_HighAcc','WS_Howling_Fist','WS_Dragon_Kick','WS_Asuran_Fists',
-    'Idle_Pet','Pet_Dt','Pet_Only_Tp_LowAcc','Pet_Only_Tp_Hybrid','Pet_Only_Tp_HighAcc','TP_Hybrid',
-    'Tank','Melee','Ranged','Mage','Heals','Pet_WS','Pet_RNGWS','Pet_Magic','Pet_Magic_Cure','Pet_Magic_Black','Pet_Casting','Pet_Casting_Cure','Pet_Casting_Black',
+    'Pet_Idle','Pet_Dt','Pet_Only_Tp_LowAcc','Pet_Only_Tp_Hybrid','Pet_Only_Tp_HighAcc','TP_Hybrid',
+    'Pet_Tank','Pet_Melee','Pet_Ranged','Pet_Mage','Pet_Heals','Pet_WS','Pet_RNGWS','Pet_Magic','Pet_Magic_Cure','Pet_Magic_Black','Pet_Casting','Pet_Casting_Cure','Pet_Casting_Black',
     'Activate','Repair','Maintenance','WeaponBash',
     'Fire_Maneuver','Ice_Maneuver','Wind_Maneuver','Earth_Maneuver','Thunder_Maneuver','Water_Maneuver','Light_Maneuver','Dark_Maneuver',
     'Overdrive','Ventriloquy','Role_Reversal',
@@ -284,7 +284,7 @@ function gcpup.DoDefault(sets)
     gcpup.DoDefaultAfterOverride(sets)
 end
 
--- Idle_Pet / Pet_Only_Tp_ and the /pupmode set, while the automaton is out
+-- Pet_Idle / Pet_Only_Tp_ and the /pupmode set, while the automaton is out
 local function EquipPetLayers(sets, player, pet, pupMode, tpSet)
     if (pet == nil) then
         return
@@ -294,11 +294,11 @@ local function EquipPetLayers(sets, player, pet, pupMode, tpSet)
             gFunc.EquipSet(sets['Pet_Only_Tp_' .. tpSet])
         end
     elseif (player.Status == 'Idle') then
-        gFunc.EquipSet(sets.Idle_Pet)
+        gFunc.EquipSet(sets.Pet_Idle)
     end
-    -- The /pupmode set (Tank, Melee, ...) stays on the whole time the automaton is out, layered over Idle_Pet,
+    -- The /pupmode set (Pet_Tank, Pet_Melee, ...) stays on the whole time the automaton is out, layered over Pet_Idle,
     -- so pet HP/MP+ pieces raise its max HP/MP before it engages instead of only once it's fighting.
-    gFunc.EquipSet(sets[pupMode])
+    gFunc.EquipSet(sets['Pet_' .. pupMode])
 end
 
 function gcpup.DoDefaultLayers(sets)
@@ -338,7 +338,7 @@ function gcpup.DoDefaultAfterOverride(sets)
 
     -- Resting on a mage subjob: once MP reaches 95%, Rag's gcmage swaps the Resting set back to Idle and puts IdleMaxMP on,
     -- and keeps it that way until you stand up, so the last part of the rest is done in MP+ gear. Same here, with the
-    -- automaton's Idle_Pet / pupmode set put back on top. Resting_MPSub (Dark Staff) still goes on last.
+    -- automaton's Pet_Idle / pupmode set put back on top. Resting_MPSub (Dark Staff) still goes on last.
     if (player.Status == 'Resting' and MageSubjobs:contains(player.SubJob)) then
         if (player.MPP >= 95 or restingMaxMP) then
             restingMaxMP = true

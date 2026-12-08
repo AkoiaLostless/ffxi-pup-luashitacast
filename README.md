@@ -27,7 +27,7 @@ Ashita/config/addons/luashitacast/
 
 | Command | What it does |
 |---|---|
-| `/pupmode` | Cycles the automaton mode: Tank → Melee → Ranged → Mage → Heals. While the automaton is out, the set with that name is worn on top (over `Idle_Pet` when you're idle), so pet HP/MP+ pieces are already on before it engages. Pet magic legs follow it: Heals → `Pet_Magic` + `Pet_Magic_Cure`, Mage → `Pet_Magic` + `Pet_Magic_Black`. |
+| `/pupmode` | Cycles the automaton mode: Tank → Melee → Ranged → Mage → Heals. While the automaton is out, the matching set (`Pet_Tank`, `Pet_Melee`, `Pet_Ranged`, `Pet_Mage`, `Pet_Heals`) is worn on top (over `Pet_Idle` when you're idle), so pet HP/MP+ pieces are already on before it engages. Pet magic legs follow it: Heals → `Pet_Magic` + `Pet_Magic_Cure`, Mage → `Pet_Magic` + `Pet_Magic_Black`. |
 | `/pupmode <name>` | Jumps straight to a mode, e.g. `/pupmode ranged`. |
 | `/tp` (or `/tpset`) | Cycles LowAcc → Hybrid → HighAcc. Engaged: `TP_LowAcc` is the base, plus `TP_Hybrid` or `TP_HighAcc`. Automaton engaged and you not: `Pet_Only_Tp_LowAcc` / `_Hybrid` / `_HighAcc`. Weaponskills: `WS`, plus `WS_HighAcc` in HighAcc, then that weaponskill's own set. |
 | `/petdt` | Toggles `Pet_Dt` on top of everything else. |
@@ -47,7 +47,7 @@ Ashita/config/addons/luashitacast/
 - **/DRG Jumps:** Jump → `Jump`, High Jump → `Jump` with `HighJump` layered on top.
 - **Weapons in your sets beat the weapon loadout:** a Main, Sub or Range you list in a gear set (Idle, TP, `Pet_Only_Tp_*`, `/pupmode` sets and so on) stays on instead of being replaced by your `/wl` weapon loadout. Slots a set leaves out or sets to `''` keep the loadout's weapon.
 - **Automaton casting:** `Pet_Casting` goes on while the automaton is casting a spell, plus `Pet_Casting_Cure` for healing spells or `Pet_Casting_Black` for everything else. Disabled by Horizon Mode, so it only works on servers without it.
-- **Automaton out:** `Idle_Pet` is layered over Idle while the automaton is out and you are idle.
+- **Automaton out:** `Pet_Idle` is layered over Idle while the automaton is out and you are idle.
 
 ## Rag's commands
 
@@ -101,7 +101,7 @@ With LuAshitacast's Horizon Mode on, your normal gear check runs only once after
 
 - **Pet weaponskill gear:** `Pet_WS` and `Pet_RNGWS` don't go on when the automaton reaches TP or starts a weaponskill.
 - **Pet magic by spell type:** the profile can't react to which spell the automaton casts. That's why the pet magic legs follow `/pupmode` (Heals / Mage) instead, and why the `Pet_Casting` sets never go on.
-- **Automaton engaging or disengaging:** `Pet_Only_Tp_*`, the `/pupmode` sets and `Idle_Pet` don't switch when the automaton engages, disengages or is deployed.
+- **Automaton engaging or disengaging:** `Pet_Only_Tp_*`, the `/pupmode` sets and `Pet_Idle` don't switch when the automaton engages, disengages or is deployed.
 - **Movement, town and buff changes:** `Movement`, `Town`, Aftermath / Mjollnir Haste TP sets and similar only change on your next action.
 
 Typing any profile command (for example `/pupdebug`) counts as an action and makes the gear check run once.
